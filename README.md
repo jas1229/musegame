@@ -1,6 +1,6 @@
 # Rubik's Cube solver — make.fun rubiks-cube-solver-01-run-20261129
 
-Trial entry, local build only. NOT submitted.
+Optimised entry (v3), local build only. NOT submitted — v2 is the submitted version.
 
 ## Bounty (as read 2026-12-01)
 - Slug: `rubiks-cube-solver-01-run-20261129`
@@ -32,7 +32,7 @@ no Python entry point. This entry is therefore TypeScript/JavaScript
   Entry runs twice; outputs must match byte-for-byte. Budget by work
   (node count), never by the clock. Repo ≤ 1 MiB.
 
-## Approach (v2, final)
+## Approach (v3, final — changes vs submitted v2)
 Kociemba two-phase (cubejs 1.3.2, MIT — `cube.mjs` + `twophase.mjs`,
 licences in LICENSE/NOTICE), but unlike the house baseline (which stops
 at its first ≤22-move solution) and unlike v1 (one axis + inverse):
@@ -52,9 +52,14 @@ at its first ≤22-move solution) and unlike v1 (one axis + inverse):
 
 ## Local results (practice set, kit's own checker/scorer)
 - `grade-local --driver process` (docker not available on this VM):
-  **score 711,317; passed 1; answered 10/10; executions 14.7 s and
-  20.2 s of the 60 s wall (max 34%); L1 regrade reproduced byte-for-byte;
-  eligible: ranked yes, prize yes; repo 34,939 bytes over 6 files.**
+  **score 728,407; passed 1; answered 10/10; L1 regrade reproduced
+  byte-for-byte; eligible: ranked yes, prize yes; repo 38,080 bytes.**
+  Direct runs on this VM: 22–24 s of the 60 s wall (v2: ~9 s).
+  Fresh-set validation (6 sets drawn with the kit's own generator):
+  mean **751,508** vs v2's 725,060 (+26,448); mean moves 18.22 vs
+  18.70. Per set — f1 764,743 (v2 750,017), f2 744,932 (727,549),
+  f3 713,004 (671,068), f4 727,994 (699,923), f5 789,534 (773,234),
+  f6 768,839 (728,571).
 - Per-instance: i001 16 moves / 812.5 pts, i002 19 / 698.6, i003 18 / 684.0,
   i004 20 / 592.0, i005 17 / 908.7, i006 20 / 592.0, i007 20 / 592.0,
   i008 19 / 698.6, i009 20 / 712.0, i010 17 / 822.8. Mean 18.6 moves.

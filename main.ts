@@ -16,8 +16,8 @@ import { Cube, moveName } from './cube.mjs';
 import { initTables, solve } from './twophase.mjs';
 import { setupRotation, conjugateCube, mapMovesBack, invertMoves, invertCubeState } from './rotate.mjs';
 
-const NODES_A = 2000000;
-const NODES_B = 4000000;
+const NODES_A = 4000000;
+const NODES_B = 8000000;
 const MAX_LEN = 22;
 const MAX_D1 = 12;
 const AXES = ['id', 'z90', 'x90'];
@@ -46,7 +46,7 @@ function solveCube(cube) {
   }
   if (best === null) best = solve(cube, { maxLength: MAX_LEN, first: true }).moves;
   // Stage B: one deeper pass on the best axis for the cubes still at >= 20.
-  if (best !== null && best.length >= 20) {
+  if (best !== null && best.length >= 19) {
     const m = solveVariant(cube, bestAx, NODES_B);
     if (m && m.length < best.length) best = m;
   }
